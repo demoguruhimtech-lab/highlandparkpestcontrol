@@ -1,5 +1,5 @@
 import { Link } from 'react-router-dom';
-import { Phone, ArrowRight, Star, ExternalLink } from 'lucide-react';
+import { Phone, ArrowRight, Star, ExternalLink, MapPin } from 'lucide-react';
 import { BUSINESS, REVIEWS, RATING } from '@/data/business';
 
 export function CallButton({
@@ -165,9 +165,50 @@ export function ReviewsSection() {
             rel="noopener noreferrer"
             className="inline-flex items-center gap-2 text-base font-semibold text-brand-600 hover:text-brand-700"
           >
-            Read all reviews on Google
+            Read or write a review on Google
             <ExternalLink className="h-4 w-4" aria-hidden="true" />
           </a>
+        </div>
+      </div>
+    </section>
+  );
+}
+
+export function GoogleMapSection() {
+  return (
+    <section className="bg-white py-16 sm:py-20" aria-labelledby="map-heading">
+      <div className="container-site grid items-center gap-10 lg:grid-cols-2">
+        <div>
+          <p className="text-sm font-semibold uppercase tracking-widest text-brand-600">Find Us</p>
+          <h2 id="map-heading" className="mt-3 text-3xl font-bold text-navy-700 sm:text-4xl">
+            Highland Park Pest Control on the Map
+          </h2>
+          <p className="mt-4 max-w-xl text-base leading-relaxed text-navy-400">
+            Find our Highland Park location at {BUSINESS.address.street}, {BUSINESS.address.city}, CA {BUSINESS.address.zip}.
+            Call us to discuss service availability for your home or business.
+          </p>
+          <a
+            href={BUSINESS.mapsListing}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="mt-6 inline-flex items-center gap-2 rounded-lg bg-brand-600 px-5 py-3 font-semibold text-white transition-colors hover:bg-brand-700"
+          >
+            <MapPin className="h-5 w-5" aria-hidden="true" />
+            Open in Google Maps
+            <ExternalLink className="h-4 w-4" aria-hidden="true" />
+          </a>
+        </div>
+        <div className="overflow-hidden rounded-2xl border border-navy-100 shadow-md">
+          <div className="relative w-full" style={{ aspectRatio: '4 / 3' }}>
+            <iframe
+              src={BUSINESS.mapsEmbed}
+              title="Highland Park Pest Control location on Google Maps"
+              className="absolute inset-0 h-full w-full border-0"
+              allowFullScreen
+              loading="lazy"
+              referrerPolicy="strict-origin-when-cross-origin"
+            />
+          </div>
         </div>
       </div>
     </section>

@@ -12,7 +12,7 @@ export const BUSINESS = {
     country: 'United States',
     full: '6060 N Figueroa St Suite F, Highland Park, CA 90042, United States',
   },
-  website: 'https://highlandparkpestcontrol.shop/',
+  website: 'https://www.highlandparkpestcontrol.shop/',
   mapsListing: 'https://maps.app.goo.gl/n8QofwTu4ufC5YkR7',
   mapsEmbed:
     'https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3303.3519209508813!2d-118.1904354890305!3d34.11173921447509!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x80c2c59bae4b8665%3A0x8c693fee5d47aae9!2sHighland%20Park%20Pest%20Control!5e0!3m2!1sen!2sin!4v1796364932655!5m2!1sen!2sin',
@@ -31,6 +31,12 @@ export const RATING = { score: 5.0, count: 4 };
 
 export const REVIEWS: Review[] = [
   {
+    author: 'A Google User',
+    date: 'a week ago',
+    rating: 5,
+    text: 'Very dependable company that gets rid of pests. Making appointments was easy, talking to them was crystal clear, and the job was done properly.',
+  },
+  {
     author: 'Joseph Alfonso',
     date: '12 hours ago',
     rating: 5,
@@ -47,12 +53,6 @@ export const REVIEWS: Review[] = [
     date: '2 days ago',
     rating: 5,
     text: 'Great service for getting rid of pests. They came on time, were polite, and were easy to work with. They explained the process and answered my questions. I liked how thorough and detailed they were. A good way to get rid of pests in the home.',
-  },
-  {
-    author: 'A Google User',
-    date: 'a week ago',
-    rating: 5,
-    text: 'Very dependable company that gets rid of pests. Making appointments was easy, talking to them was crystal clear, and the job was done properly.',
   },
 ];
 

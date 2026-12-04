@@ -1,7 +1,7 @@
 import { Link } from 'react-router-dom';
 import { Phone, ShieldCheck, MapPin, ClipboardCheck, MessageSquare, SprayCan, CalendarCheck, CheckCircle2, Search, ChevronDown } from 'lucide-react';
-import { BUSINESS, SERVICES, LOCATIONS, CALL_NOW } from '@/data/business';
-import { CallButton, CtaBanner, RatingBadge, ReviewsSection } from '@/components/Layout';
+import { BUSINESS, SERVICES, LOCATIONS } from '@/data/business';
+import { CallButton, CtaBanner, RatingBadge, ReviewsSection, GoogleMapSection } from '@/components/Layout';
 import { useSeo, localBusinessJsonLd, breadcrumbJsonLd } from '@/lib/seo';
 
 const FAQS = [
@@ -283,6 +283,9 @@ export default function Home() {
 
       {/* Reviews */}
       <ReviewsSection />
+
+      {/* Location map */}
+      <GoogleMapSection />
 
       {/* FAQs */}
       <section className="bg-gray-50 py-20 sm:py-24">

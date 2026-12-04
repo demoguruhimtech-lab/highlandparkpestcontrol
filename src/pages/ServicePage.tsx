@@ -26,7 +26,6 @@ function ServicePageBody({
 }) {
   const path = `/${service.slug}`;
   const related = SERVICES.filter((s) => s.slug !== service.slug).slice(0, 4);
-  const nearbyLocations = LOCATIONS.slice(0, 4);
 
   useSeo({
     title: `${service.name} Highland Park CA | Highland Park Pest Control`,

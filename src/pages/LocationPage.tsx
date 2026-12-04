@@ -1,5 +1,5 @@
 import { Link, useParams, Navigate } from 'react-router-dom';
-import { Phone, MapPin, ArrowRight } from 'lucide-react';
+import { MapPin, ArrowRight } from 'lucide-react';
 import { SERVICES, LOCATIONS, BUSINESS, getLocation } from '@/data/business';
 import { CallButton, CtaBanner } from '@/components/Layout';
 import { useSeo, breadcrumbJsonLd, serviceJsonLd } from '@/lib/seo';
