@@ -1,6 +1,6 @@
 import { Link } from 'react-router-dom';
 import { Home as HomeIcon, Phone } from 'lucide-react';
-import { BUSINESS, SERVICES, LOCATIONS } from '@/data/business';
+import { BUSINESS, SERVICES, LOCATIONS, servicePath, locationPath } from '@/data/business';
 import { useSeo } from '@/lib/seo';
 
 export default function NotFound() {
@@ -45,12 +45,12 @@ export default function NotFound() {
               All Service Areas
             </Link>
             {SERVICES.slice(0, 5).map((s) => (
-              <Link key={s.slug} to={`/${s.slug}`} className="rounded-lg px-4 py-2 text-sm text-navy-100 hover:bg-white/5">
+              <Link key={s.slug} to={servicePath(s.slug)} className="rounded-lg px-4 py-2 text-sm text-navy-100 hover:bg-white/5">
                 {s.name}
               </Link>
             ))}
             {LOCATIONS.slice(0, 5).map((l) => (
-              <Link key={l.slug} to={`/${l.slug}`} className="rounded-lg px-4 py-2 text-sm text-navy-100 hover:bg-white/5">
+              <Link key={l.slug} to={locationPath(l.slug)} className="rounded-lg px-4 py-2 text-sm text-navy-100 hover:bg-white/5">
                 Pest Control in {l.shortName}
               </Link>
             ))}

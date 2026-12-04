@@ -1,6 +1,6 @@
 import { Link, useParams, Navigate } from 'react-router-dom';
 import { CheckCircle2, MapPin, ArrowRight } from 'lucide-react';
-import { SERVICES, LOCATIONS, BUSINESS, getService, getLocation } from '@/data/business';
+import { SERVICES, LOCATIONS, BUSINESS, getService, getLocation, servicePath, locationPath, serviceLocationSlug } from '@/data/business';
 import { SERVICE_CONTENT } from '@/data/serviceContent';
 import { CallButton, CtaBanner } from '@/components/Layout';
 import { useSeo, breadcrumbJsonLd, serviceJsonLd } from '@/lib/seo';
@@ -21,8 +21,9 @@ export default function ServiceLocationPage() {
   for (const loc of LOCATIONS) {
     if (raw.endsWith(`-${loc.slug}`)) {
       const prefix = raw.slice(0, raw.length - loc.slug.length - 1);
-      if (getService(prefix)) {
-        service = prefix;
+      const matchingService = getService(prefix);
+      if (matchingService) {
+        service = matchingService.slug;
         location = loc.slug;
         break;
       }
@@ -37,7 +38,8 @@ export default function ServiceLocationPage() {
   }
 
   const content = SERVICE_CONTENT[service];
-  const path = `/${s.slug}-${l.slug}`;
+  const path = serviceLocationSlug(s.slug, l.slug);
+  if (raw !== path.slice(1)) return <Navigate to={path} replace />;
 
   return <ServiceLocationBody key={path} s={s} l={l} content={content} />;
 }
@@ -51,7 +53,7 @@ function ServiceLocationBody({
   l: NonNullable<ReturnType<typeof getLocation>>;
   content: (typeof SERVICE_CONTENT)[string];
 }) {
-  const path = `/${s.slug}-${l.slug}`;
+  const path = serviceLocationSlug(s.slug, l.slug);
 
   useSeo({
     title: `${s.name} ${l.name} | Highland Park Pest Control`,
@@ -62,7 +64,7 @@ function ServiceLocationBody({
       breadcrumbJsonLd([
         { name: 'Home', path: '/' },
         { name: 'Pest Control Services', path: '/services' },
-        { name: s.name, path: `/${s.slug}` },
+        { name: s.name, path: servicePath(s.slug) },
         { name: `${s.name} in ${l.name}`, path },
       ]),
     ],
@@ -81,7 +83,7 @@ function ServiceLocationBody({
             <ol className="flex flex-wrap items-center gap-2 text-sm text-navy-100">
               <li><Link to="/" className="hover:text-white">Home</Link></li>
               <li aria-hidden="true" className="text-navy-300">/</li>
-              <li><Link to={`/${s.slug}`} className="hover:text-white">{s.name}</Link></li>
+              <li><Link to={servicePath(s.slug)} className="hover:text-white">{s.name}</Link></li>
               <li aria-hidden="true" className="text-navy-300">/</li>
               <li className="text-gold-300" aria-current="page">{l.name}</li>
             </ol>
@@ -155,14 +157,14 @@ function ServiceLocationBody({
               <ul className="mt-4 space-y-2 text-sm">
                 {SERVICES.filter((x) => x.slug !== s.slug).slice(0, 5).map((x) => (
                   <li key={x.slug}>
-                    <Link to={`/${x.slug}-${l.slug}`} className="inline-flex items-center gap-1 text-brand-600 transition-colors hover:text-brand-700">
+                    <Link to={serviceLocationSlug(x.slug, l.slug)} className="inline-flex items-center gap-1 text-brand-600 transition-colors hover:text-brand-700">
                       {x.shortName} in {l.shortName}
                       <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
                     </Link>
                   </li>
                 ))}
               </ul>
-              <Link to={`/${l.slug}`} className="mt-4 inline-block text-sm font-semibold text-brand-600 hover:text-brand-700">
+              <Link to={locationPath(l.slug)} className="mt-4 inline-block text-sm font-semibold text-brand-600 hover:text-brand-700">
                 All pest control services in {l.shortName}
               </Link>
             </div>
@@ -172,7 +174,7 @@ function ServiceLocationBody({
               <ul className="mt-4 space-y-2 text-sm">
                 {otherLocations.map((x) => (
                   <li key={x.slug}>
-                    <Link to={`/${s.slug}-${x.slug}`} className="text-brand-600 transition-colors hover:text-brand-700">
+                    <Link to={serviceLocationSlug(s.slug, x.slug)} className="text-brand-600 transition-colors hover:text-brand-700">
                       {s.shortName} in {x.name}
                     </Link>
                   </li>
@@ -185,7 +187,7 @@ function ServiceLocationBody({
               <ul className="mt-4 space-y-2 text-sm">
                 {relatedServices.map((x) => (
                   <li key={x.slug}>
-                    <Link to={`/${x.slug}`} className="text-brand-600 transition-colors hover:text-brand-700">{x.name}</Link>
+                    <Link to={servicePath(x.slug)} className="text-brand-600 transition-colors hover:text-brand-700">{x.name}</Link>
                   </li>
                 ))}
               </ul>
@@ -234,7 +236,7 @@ function ServiceLocationBody({
               {otherLocations.map((x) => (
                 <Link
                   key={x.slug}
-                  to={`/${x.slug}`}
+                  to={locationPath(x.slug)}
                   className="rounded-full border border-navy-200 bg-white px-4 py-2 text-sm font-semibold text-navy-700 transition-colors hover:border-brand-500 hover:text-brand-700"
                 >
                   Pest Control in {x.shortName}

@@ -2,7 +2,7 @@ import { useEffect } from 'react';
 import { Routes, Route, useParams, Navigate } from 'react-router-dom';
 import { Header, Footer } from '@/components/Chrome';
 import { StickyMobileCall } from '@/components/Layout';
-import { getService, getLocation, LOCATIONS } from '@/data/business';
+import { getService, getLocation, LOCATIONS, servicePath, locationPath } from '@/data/business';
 import Home from '@/pages/Home';
 import About from '@/pages/About';
 import Services from '@/pages/Services';
@@ -28,10 +28,16 @@ function SlugPage() {
   const raw = slug || '';
 
   const service = getService(raw);
-  if (service) return <ServicePage />;
+  if (service) {
+    if (raw === service.slug) return <Navigate to={servicePath(service.slug)} replace />;
+    return <ServicePage />;
+  }
 
   const location = getLocation(raw);
-  if (location) return <LocationPage />;
+  if (location) {
+    if (raw === location.slug) return <Navigate to={locationPath(location.slug)} replace />;
+    return <LocationPage />;
+  }
 
   const match = LOCATIONS.find((loc) => raw.endsWith(`-${loc.slug}`));
   if (match) {

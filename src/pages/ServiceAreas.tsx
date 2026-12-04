@@ -1,6 +1,6 @@
 import { Link } from 'react-router-dom';
 import { MapPin } from 'lucide-react';
-import { LOCATIONS, SERVICES } from '@/data/business';
+import { LOCATIONS, SERVICES, locationPath, serviceLocationSlug } from '@/data/business';
 import { PageHero, CtaBanner } from '@/components/Layout';
 import { useSeo, breadcrumbJsonLd } from '@/lib/seo';
 
@@ -44,7 +44,7 @@ export default function ServiceAreas() {
                   />
                   <div className="absolute inset-0 bg-gradient-to-t from-navy-900/70 to-transparent" aria-hidden="true" />
                   <h2 className="absolute bottom-4 left-6 text-2xl font-bold text-white">
-                    <Link to={`/${l.slug}`} className="transition-colors hover:text-gold-300">
+                    <Link to={locationPath(l.slug)} className="transition-colors hover:text-gold-300">
                       Pest Control in {l.shortName}
                     </Link>
                   </h2>
@@ -57,7 +57,7 @@ export default function ServiceAreas() {
                       {SERVICES.slice(0, 3).map((s) => (
                         <Link
                           key={s.slug}
-                          to={`/${s.slug}-${l.slug}`}
+                          to={serviceLocationSlug(s.slug, l.slug)}
                           className="rounded-full bg-brand-50 px-3 py-1.5 text-xs font-semibold text-brand-700 transition-colors hover:bg-brand-100"
                         >
                           {s.shortName} in {l.shortName}

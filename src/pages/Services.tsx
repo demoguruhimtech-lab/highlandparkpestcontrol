@@ -1,6 +1,6 @@
 import { Link } from 'react-router-dom';
 import { Phone, ArrowRight } from 'lucide-react';
-import { BUSINESS, SERVICES } from '@/data/business';
+import { BUSINESS, SERVICES, servicePath } from '@/data/business';
 import { PageHero, CtaBanner } from '@/components/Layout';
 import { useSeo, breadcrumbJsonLd } from '@/lib/seo';
 
@@ -45,11 +45,11 @@ export default function Services() {
                 </div>
                 <div className="flex flex-1 flex-col p-6">
                   <h2 className="text-xl font-bold text-navy-700">
-                    <Link to={`/${s.slug}`} className="transition-colors hover:text-brand-600">{s.name}</Link>
+                    <Link to={servicePath(s.slug)} className="transition-colors hover:text-brand-600">{s.name}</Link>
                   </h2>
                   <p className="mt-2 flex-1 text-sm leading-relaxed text-navy-400">{s.description}</p>
                   <div className="mt-5 flex items-center justify-between border-t border-navy-100 pt-4">
-                    <Link to={`/${s.slug}`} className="inline-flex items-center gap-1 text-sm font-semibold text-brand-600 transition-colors hover:text-brand-700">
+                    <Link to={servicePath(s.slug)} className="inline-flex items-center gap-1 text-sm font-semibold text-brand-600 transition-colors hover:text-brand-700">
                       {s.shortName} Details
                       <ArrowRight className="h-4 w-4" aria-hidden="true" />
                     </Link>

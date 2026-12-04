@@ -1,5 +1,5 @@
 import { Phone, MapPin, Globe, ExternalLink, Clock } from 'lucide-react';
-import { BUSINESS, LOCATIONS } from '@/data/business';
+import { BUSINESS, LOCATIONS, locationPath } from '@/data/business';
 import { PageHero } from '@/components/Layout';
 import { useSeo, breadcrumbJsonLd, localBusinessJsonLd } from '@/lib/seo';
 import { Link } from 'react-router-dom';
@@ -130,7 +130,7 @@ export default function Contact() {
                 {LOCATIONS.map((l) => (
                   <Link
                     key={l.slug}
-                    to={`/${l.slug}`}
+                    to={locationPath(l.slug)}
                     className="rounded-full border border-navy-200 bg-white px-3.5 py-1.5 text-xs font-semibold text-navy-700 transition-colors hover:border-brand-500 hover:text-brand-700"
                   >
                     {l.name}

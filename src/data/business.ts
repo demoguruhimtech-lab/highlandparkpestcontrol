@@ -19,6 +19,16 @@ export const BUSINESS = {
 };
 
 export const SITE_URL = 'https://www.highlandparkpestcontrol.shop/';
+export const MAIN_LOCATION_SLUG = 'los-angeles';
+export const MAIN_LOCATION_AREA_SLUG = 'los-angeles-ca';
+
+export function servicePath(serviceSlug: string): string {
+  return `/${serviceSlug}-${MAIN_LOCATION_SLUG}`;
+}
+
+export function locationPath(locationSlug: string): string {
+  return `/pest-control-service-${locationSlug}`;
+}
 
 export type Review = {
   author: string;
@@ -347,15 +357,16 @@ export const LOCATIONS: Location[] = [
 ];
 
 export function getService(slug: string): Service | undefined {
-  return SERVICES.find((s) => s.slug === slug);
+  return SERVICES.find((s) => s.slug === slug || servicePath(s.slug).slice(1) === slug);
 }
 
 export function getLocation(slug: string): Location | undefined {
-  return LOCATIONS.find((l) => l.slug === slug);
+  return LOCATIONS.find((l) => l.slug === slug || locationPath(l.slug).slice(1) === slug);
 }
 
 export function serviceLocationSlug(serviceSlug: string, locationSlug: string): string {
-  return `/${serviceSlug}-${locationSlug}`;
+  if (locationSlug === MAIN_LOCATION_AREA_SLUG) return servicePath(serviceSlug);
+  return `/${serviceSlug}-${MAIN_LOCATION_SLUG}-${locationSlug}`;
 }
 
 export const CALL_NOW = 'Call (323) 744-7566';

@@ -1,7 +1,7 @@
 import { useState, useEffect } from 'react';
 import { Link, NavLink, useLocation } from 'react-router-dom';
 import { Phone, Menu, X, ChevronDown, ShieldCheck } from 'lucide-react';
-import { SERVICES, LOCATIONS, BUSINESS } from '@/data/business';
+import { SERVICES, LOCATIONS, BUSINESS, servicePath, locationPath } from '@/data/business';
 
 function Logo() {
   return (
@@ -50,8 +50,8 @@ export function Header() {
     setOpen(false);
   }, [location.pathname]);
 
-  const serviceItems = SERVICES.map((s) => ({ to: `/${s.slug}`, label: s.name }));
-  const locationItems = LOCATIONS.map((l) => ({ to: `/${l.slug}`, label: `Pest Control in ${l.shortName}` }));
+  const serviceItems = SERVICES.map((s) => ({ to: servicePath(s.slug), label: s.name }));
+  const locationItems = LOCATIONS.map((l) => ({ to: locationPath(l.slug), label: l.shortName }));
 
   const navLinkClass = ({ isActive }: { isActive: boolean }) =>
     `px-3 py-2 text-sm font-medium transition-colors hover:text-white ${isActive ? 'text-gold-300' : 'text-navy-100'}`;
@@ -140,7 +140,7 @@ export function Footer() {
             <ul className="mt-4 space-y-2 text-sm">
               {SERVICES.map((s) => (
                 <li key={s.slug}>
-                  <Link to={`/${s.slug}`} className="transition-colors hover:text-gold-300">{s.name}</Link>
+                  <Link to={servicePath(s.slug)} className="transition-colors hover:text-gold-300">{s.name}</Link>
                 </li>
               ))}
             </ul>
@@ -151,7 +151,7 @@ export function Footer() {
             <ul className="mt-4 space-y-2 text-sm">
               {LOCATIONS.map((l) => (
                 <li key={l.slug}>
-                  <Link to={`/${l.slug}`} className="transition-colors hover:text-gold-300">Pest Control in {l.shortName}</Link>
+                  <Link to={locationPath(l.slug)} className="transition-colors hover:text-gold-300">Pest Control in {l.shortName}</Link>
                 </li>
               ))}
             </ul>

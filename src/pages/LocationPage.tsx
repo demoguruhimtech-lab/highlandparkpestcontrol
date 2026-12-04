@@ -1,6 +1,6 @@
 import { Link, useParams, Navigate } from 'react-router-dom';
 import { MapPin, ArrowRight } from 'lucide-react';
-import { SERVICES, LOCATIONS, BUSINESS, getLocation } from '@/data/business';
+import { SERVICES, LOCATIONS, BUSINESS, getLocation, servicePath, locationPath, serviceLocationSlug } from '@/data/business';
 import { CallButton, CtaBanner } from '@/components/Layout';
 import { useSeo, breadcrumbJsonLd, serviceJsonLd } from '@/lib/seo';
 
@@ -20,7 +20,7 @@ function LocationPageBody({
 }: {
   location: NonNullable<ReturnType<typeof getLocation>>;
 }) {
-  const path = `/${location.slug}`;
+  const path = locationPath(location.slug);
   const otherLocations = LOCATIONS.filter((l) => l.slug !== location.slug).slice(0, 5);
   const featured = SERVICES.slice(0, 6);
 
@@ -90,7 +90,7 @@ function LocationPageBody({
               {SERVICES.map((s) => (
                 <Link
                   key={s.slug}
-                  to={`/${s.slug}-${location.slug}`}
+                  to={serviceLocationSlug(s.slug, location.slug)}
                   className="group flex items-center justify-between rounded-xl border border-navy-100 p-4 transition-all hover:border-brand-500 hover:shadow-md"
                 >
                   <span>
@@ -119,7 +119,7 @@ function LocationPageBody({
               <ul className="mt-4 space-y-2 text-sm">
                 {otherLocations.map((l) => (
                   <li key={l.slug}>
-                    <Link to={`/${l.slug}`} className="inline-flex items-center gap-1 text-brand-600 transition-colors hover:text-brand-700">
+                    <Link to={locationPath(l.slug)} className="inline-flex items-center gap-1 text-brand-600 transition-colors hover:text-brand-700">
                       Pest Control in {l.name}
                       <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
                     </Link>
@@ -136,7 +136,7 @@ function LocationPageBody({
               <ul className="mt-4 space-y-2 text-sm">
                 {featured.slice(0, 5).map((s) => (
                   <li key={s.slug}>
-                    <Link to={`/${s.slug}`} className="text-brand-600 transition-colors hover:text-brand-700">{s.name}</Link>
+                    <Link to={servicePath(s.slug)} className="text-brand-600 transition-colors hover:text-brand-700">{s.name}</Link>
                   </li>
                 ))}
               </ul>

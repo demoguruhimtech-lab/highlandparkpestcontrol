@@ -1,6 +1,6 @@
 import { Link } from 'react-router-dom';
 import { Phone, ShieldCheck, MapPin, ClipboardCheck, MessageSquare, SprayCan, CalendarCheck, CheckCircle2, Search, ChevronDown } from 'lucide-react';
-import { BUSINESS, SERVICES, LOCATIONS } from '@/data/business';
+import { BUSINESS, SERVICES, LOCATIONS, servicePath, locationPath } from '@/data/business';
 import { CallButton, CtaBanner, RatingBadge, ReviewsSection, GoogleMapSection } from '@/components/Layout';
 import { useSeo, localBusinessJsonLd, breadcrumbJsonLd } from '@/lib/seo';
 
@@ -157,7 +157,7 @@ export default function Home() {
                   <h3 className="text-xl font-bold text-navy-700">{s.name}</h3>
                   <p className="mt-2 flex-1 text-sm leading-relaxed text-navy-400">{s.description}</p>
                   <div className="mt-5 flex items-center justify-between border-t border-navy-100 pt-4">
-                    <Link to={`/${s.slug}`} className="text-sm font-semibold text-brand-600 transition-colors hover:text-brand-700">
+                    <Link to={servicePath(s.slug)} className="text-sm font-semibold text-brand-600 transition-colors hover:text-brand-700">
                       {s.shortName} Details
                     </Link>
                     <a
@@ -266,7 +266,7 @@ export default function Home() {
             {LOCATIONS.map((l) => (
               <Link
                 key={l.slug}
-                to={`/${l.slug}`}
+                to={locationPath(l.slug)}
                 className="rounded-full border border-navy-200 bg-navy-50 px-5 py-2.5 text-sm font-semibold text-navy-700 transition-all hover:border-brand-500 hover:bg-brand-50 hover:text-brand-700"
               >
                 Pest Control in {l.shortName}

@@ -1,6 +1,6 @@
 import { Link, useParams, Navigate } from 'react-router-dom';
 import { Phone, CheckCircle2, ArrowRight } from 'lucide-react';
-import { SERVICES, LOCATIONS, BUSINESS, getService } from '@/data/business';
+import { SERVICES, LOCATIONS, BUSINESS, getService, servicePath, serviceLocationSlug } from '@/data/business';
 import { SERVICE_CONTENT } from '@/data/serviceContent';
 import { CallButton, CtaBanner } from '@/components/Layout';
 import { useSeo, breadcrumbJsonLd, serviceJsonLd } from '@/lib/seo';
@@ -24,12 +24,12 @@ function ServicePageBody({
   service: NonNullable<ReturnType<typeof getService>>;
   content: (typeof SERVICE_CONTENT)[string];
 }) {
-  const path = `/${service.slug}`;
+  const path = servicePath(service.slug);
   const related = SERVICES.filter((s) => s.slug !== service.slug).slice(0, 4);
 
   useSeo({
-    title: `${service.name} Highland Park CA | Highland Park Pest Control`,
-    description: `${service.name} in Highland Park, CA. ${service.tagline}. Call Highland Park Pest Control at (323) 744-7566 for professional service.`,
+    title: `${service.name} Los Angeles CA | Highland Park Pest Control`,
+    description: `${service.name} in Los Angeles, CA. ${service.tagline}. Call Highland Park Pest Control at (323) 744-7566 for professional service.`,
     path,
     ogType: 'website',
     jsonLd: [
@@ -58,7 +58,7 @@ function ServicePageBody({
             </ol>
           </nav>
           <h1 className="max-w-3xl text-4xl font-bold leading-tight text-white sm:text-5xl">
-            {service.name} in Highland Park, CA
+            {service.name} in Los Angeles, CA
           </h1>
           <p className="mt-5 max-w-2xl text-lg leading-relaxed text-navy-100">{service.tagline}. Call our team to discuss your pest concern and service availability.</p>
           <div className="mt-8">
@@ -123,7 +123,7 @@ function ServicePageBody({
                 {LOCATIONS.map((l) => (
                   <li key={l.slug}>
                     <Link
-                      to={`/${service.slug}-${l.slug}`}
+                      to={serviceLocationSlug(service.slug, l.slug)}
                       className="inline-flex items-center gap-1 text-brand-600 transition-colors hover:text-brand-700"
                     >
                       {service.shortName} in {l.name}
@@ -139,7 +139,7 @@ function ServicePageBody({
               <ul className="mt-4 space-y-2 text-sm">
                 {related.map((s) => (
                   <li key={s.slug}>
-                    <Link to={`/${s.slug}`} className="text-brand-600 transition-colors hover:text-brand-700">{s.name}</Link>
+                    <Link to={servicePath(s.slug)} className="text-brand-600 transition-colors hover:text-brand-700">{s.name}</Link>
                   </li>
                 ))}
               </ul>
