@@ -1,0 +1,30 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    @apply scroll-smooth;
+  }
+  body {
+    @apply bg-white text-navy font-sans antialiased;
+  }
+  h1, h2, h3, h4 {
+    @apply font-heading tracking-tight;
+  }
+}
+
+@layer components {
+  .container-site {
+    @apply mx-auto w-full max-w-7xl px-4 sm:px-6 lg:px-8;
+  }
+  .btn-call {
+    @apply inline-flex items-center justify-center gap-2 rounded-lg bg-gold-400 px-6 py-3.5 text-base font-semibold text-navy-900 shadow-md transition-all duration-200 hover:bg-gold-300 hover:shadow-lg focus:outline-none focus-visible:ring-2 focus-visible:ring-gold-200 focus-visible:ring-offset-2 active:scale-[0.98];
+  }
+  .btn-outline {
+    @apply inline-flex items-center justify-center gap-2 rounded-lg border-2 border-white/60 px-6 py-3.5 text-base font-semibold text-white transition-all duration-200 hover:bg-white/10 hover:border-white focus:outline-none focus-visible:ring-2 focus-visible:ring-white/70 focus-visible:ring-offset-2;
+  }
+  .btn-navy {
+    @apply inline-flex items-center justify-center gap-2 rounded-lg bg-navy-700 px-6 py-3.5 text-base font-semibold text-white shadow-md transition-all duration-200 hover:bg-navy-600 hover:shadow-lg focus:outline-none focus-visible:ring-2 focus-visible:ring-navy-300 focus-visible:ring-offset-2 active:scale-[0.98];
+  }
+}
